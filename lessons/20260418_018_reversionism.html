@@ -481,7 +481,7 @@
     <div class="scripture-block key">
       <div class="ref">Jeremiah 9:13–14</div>
       <div class="verse">"And the LORD says: 'Because they have forsaken my law that I set before them, and have not obeyed my voice or walked in accord with it, but have stubbornly followed their own hearts and have gone after the Baals, as their fathers taught them…'"</div>
-      <div class="note">Stubbornly followed their own hearts — the complete reversal named. The heart that was designed to follow God is now following the Baals — the false objects of pseudolove fanaticism that the stage-eight reversionist has substituted for the true objects of the spiritual life. Forsaken my law, not obeyed my voice, not walked in accord with it — three descriptions of the locked-in negative volition of stage five that has now produced the complete reversal of stage eight. The forsaking did not begin here. It began with the reaction of stage one. Eight stages of accumulated retreat from the truth have produced the complete substitution of Satan's plan for God's plan in the life of a person who is still a believer.</note>
+      <div class="note">Stubbornly followed their own hearts — the complete reversal named. The heart that was designed to follow God is now following the Baals — the false objects of pseudolove fanaticism that the stage-eight reversionist has substituted for the true objects of the spiritual life. Forsaken my law, not obeyed my voice, not walked in accord with it — three descriptions of the locked-in negative volition of stage five that has now produced the complete reversal of stage eight. The forsaking did not begin here. It began with the reaction of stage one. Eight stages of accumulated retreat from the truth have produced the complete substitution of Satan's plan for God's plan in the life of a person who is still a believer.</div>
     </div>
 
     <div class="scripture-block key">
@@ -556,40 +556,6 @@
 
 </div>
 <div id="docToast" style="display:none;position:fixed;bottom:1.5rem;right:1.5rem;background:#2a2118;color:#f4ecd8;padding:0.6rem 1.2rem;border-radius:4px;font-family:Cinzel,serif;font-size:0.75rem;letter-spacing:0.1em;z-index:9999;border:1px solid #b8973a;"></div>
-<script>
-(function() {
-  function flash(msg) {
-    var el = document.getElementById('docToast');
-    el.textContent = msg; el.style.display = 'block';
-    setTimeout(function() { el.style.display = 'none'; }, 2200);
-  }
-  function docAction(type) {
-    var body = document.body;
-    if (type === 'link') {
-      navigator.clipboard.writeText(window.location.href).then(function() { flash('Link copied!'); });
-    } else if (type === 'clipboard') {
-      navigator.clipboard.writeText(body ? body.innerText : '').then(function() { flash('Text copied!'); });
-    } else if (type === 'html') {
-      navigator.clipboard.writeText(body ? body.innerHTML : '').then(function() { flash('HTML copied!'); });
-    } else if (type === 'embed') {
-      navigator.clipboard.writeText('<iframe src="' + window.location.href + '" width="100%" height="600" frameborder="0"></iframe>').then(function() { flash('Embed copied!'); });
-    } else if (type === 'pdf') {
-      window.print();
-    } else if (type === 'image') {
-      flash('Preparing image…');
-      import('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.esm.min.js')
-        .then(function(mod) { var h2c = mod.default || mod; return h2c(document.body, { backgroundColor: null, scale: 2, useCORS: true }); })
-        .then(function(canvas) {
-          var link = document.createElement('a');
-          link.download = document.title.replace(/[^a-z0-9]/gi, '-').toLowerCase() + '.png';
-          link.href = canvas.toDataURL('image/png'); link.click();
-          flash('Image downloaded!');
-        })
-        .catch(function() { flash('Image export failed.'); });
-    }
-  }
-  window.docAction = docAction;
-})();
-</script>
+<script src="../assets/doc-actions.js"></script>
 </body>
 </html>
