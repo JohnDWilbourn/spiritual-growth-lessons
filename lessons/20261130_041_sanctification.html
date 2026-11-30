@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanctification — Spiritual Growth Lessons</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --parchment: #f7f3ec;
+    --gold: #b8860b;
+    --rule: #c8b89a;
+    --muted: #6b5f52;
+    --accent-bg: #f0ebe0;
+    --bar-bg: #1a1410;
+    --bar-text: #f7f3ec;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+  }
+
+  .top-bar {
+    background: var(--bar-bg);
+    color: var(--bar-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 48px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .top-bar-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .top-bar-links { list-style: none; display: flex; gap: 1.75rem; }
+  .top-bar-links a {
+    color: var(--bar-text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .top-bar-links a:hover { opacity: 1; color: var(--gold); }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem;
+  }
+
+  header {
+    border-top: 3px solid var(--gold);
+    border-bottom: 1px solid var(--rule);
+    padding: 2.5rem 0 2rem;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  header .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  header .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--muted);
+    border-left: 3px solid var(--gold);
+    padding-left: 1.25rem;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .phase { margin-bottom: 3.5rem; }
+
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .phase-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .phase-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .phase-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .scripture-block {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--rule);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .scripture-block.key { border-left-color: var(--gold); }
+
+  .ref {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+
+  .verse {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.7;
+    margin-bottom: 0.4rem;
+  }
+
+  .note {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .bridge {
+    font-size: 0.92rem;
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+    margin: 2rem 0;
+    letter-spacing: 0.03em;
+  }
+
+  .bridge::before, .bridge::after {
+    content: "— ";
+    color: var(--gold);
+  }
+
+  .hinge-block {
+    background: var(--ink);
+    color: var(--bar-text);
+    padding: 1.75rem 2rem;
+    margin: 3rem 0;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .hinge-block .hinge-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .hinge-block .hinge-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--bar-text);
+  }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+    margin-top: 4rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── Action buttons ── */
+  .doc-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    padding: 0.6rem 1.5rem;
+    flex-wrap: wrap;
+    background: var(--bar-bg, var(--ink, #1a1410));
+  }
+  .doc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    background: transparent;
+    border: 1px solid rgba(184,151,58,0.4);
+    border-radius: 3px;
+    color: rgba(244,236,216,0.85);
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+  .doc-btn:hover {
+    border-color: var(--gold, #b8860b);
+    color: var(--gold, #b8860b);
+    background: rgba(184,151,58,0.08);
+  }
+  .doc-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+  @media (max-width: 640px) {
+    .doc-btn .btn-label { display: none; }
+  }
+
+  @media print {
+    .top-bar, .doc-actions, #docToast { display: none !important; }
+    body { background: #fff; }
+    .page { max-width: 100%; padding: 0.5in; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-bar">
+  <a class="top-bar-brand" href="../index.html">Spiritual Growth Lessons</a>
+  <ul class="top-bar-links">
+    <li><a href="../search.html">Search</a></li>
+    <li><a href="https://commentary.intelligencereport.info" target="_blank">Romans Road</a></li>
+  </ul>
+</nav>
+
+
+<div class="doc-actions">
+  <button class="doc-btn" onclick="docAction('pdf')" title="Export to PDF"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,116V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v28a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v76a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg><span class="btn-label">PDF</span></button>
+  <button class="doc-btn" onclick="docAction('link')" title="Copy link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M137.54,186.36a8,8,0,0,1,0,11.31l-9.94,10a56,56,0,0,1-79.22-79.27l24.12-24.12a56,56,0,0,1,76.81-2.28,8,8,0,1,1-10.64,12,40,40,0,0,0-54.85,1.63L59.7,139.72a40,40,0,0,0,56.58,56.58l9.94-9.94A8,8,0,0,1,137.54,186.36Zm70.08-138a56.08,56.08,0,0,0-79.22,0l-9.94,9.95a8,8,0,0,0,11.32,11.31l9.94-9.94a40,40,0,0,1,56.58,56.58L172.18,140.4A40,40,0,0,1,117.33,142,8,8,0,1,0,106.69,154a56,56,0,0,0,76.81-2.29l24.12-24.12A56.08,56.08,0,0,0,207.62,48.38Z"/></svg><span class="btn-label">Link</span></button>
+  <button class="doc-btn" onclick="docAction('clipboard')" title="Copy text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96h112Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><span class="btn-label">Copy</span></button>
+  <button class="doc-btn" onclick="docAction('image')" title="Download as image"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,169.37V56ZM40,192V192l58.34-58.34,44,44,20-20L200,196.69,200.69,200H40Zm144-72a12,12,0,1,1,12-12A12,12,0,0,1,184,120Z"/></svg><span class="btn-label">Image</span></button>
+  <button class="doc-btn" onclick="docAction('html')" title="Copy as HTML"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg><span class="btn-label">HTML</span></button>
+  <button class="doc-btn" onclick="docAction('embed')" title="Embed code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg><span class="btn-label">Embed</span></button>
+</div>
+<div id="docToast" style="display:none;position:fixed;bottom:1.5rem;right:1.5rem;background:#2a2118;color:#f4ecd8;padding:0.6rem 1.2rem;border-radius:4px;font-family:Cinzel,'Cormorant Garamond',serif;font-size:0.75rem;letter-spacing:0.1em;z-index:9999;border:1px solid #b8860b;"></div>
+<div class="page">
+
+<header>
+  <div class="eyebrow">Spiritual Growth Lessons &nbsp;·&nbsp; Lesson 041</div>
+  <h1>Sanctification</h1>
+  <div class="subtitle">Set Apart to God, and Growing</div>
+</header>
+
+<p class="intro">
+  You believed in Jesus Christ, and you were saved. So what happens now? Many believers were never told. Some were told that the rest is up to them: try harder, keep the rules, clean yourself up. Others were told nothing at all. The Bible has a word for what happens after salvation. The word is sanctification. It sounds like a big word, but the idea is simple. It means being set apart to God. It starts the moment you believe, it goes on every day you are alive, and God is the one who does it. This lesson walks through it one step at a time. Along the way, a few Greek words help settle questions people argue about. Where the Greek settles a question, the lesson says so. Where it does not, the lesson says that too.
+</p>
+
+<!-- SECTION I -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-number">I</span>
+    <span class="phase-title">What the Word Means</span>
+  </div>
+  <p class="phase-desc">To sanctify means to set apart. The Greek word behind it is ἁγιάζω (hagiazō), and it is the same family of words the Bible uses for holy. Think of the good dishes in a kitchen cabinet. They are set apart for one purpose, and nobody uses them to feed the dog. When God sanctifies a person, He sets that person apart for Himself. The Bible talks about this in three ways: something God already did when you believed, something He is doing now, and something He will finish when Christ comes. Bible teachers often call these positional, experiential, and ultimate sanctification. This lesson spends most of its time on the middle one, the part that happens now.</p>
+
+  <div class="scripture-block key">
+    <div class="ref">1 Thessalonians 5:23</div>
+    <div class="verse">"Now may the God of peace himself sanctify you completely, and may your whole spirit and soul and body be kept blameless at the coming of our Lord Jesus Christ."</div>
+    <div class="note">Notice who does the sanctifying. It is "the God of peace himself." Paul is praying, not handing out a to-do list. And God works on the whole person: spirit, soul, and body.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">John 17:17</div>
+    <div class="verse">"Sanctify them in the truth; your word is truth."</div>
+    <div class="note">Jesus prays this for His followers. He also names the tool God uses: the truth, and the truth is God's word. Whatever else sanctification is, it happens through what God has said.</div>
+  </div>
+
+  <p class="bridge">Sanctify means set apart to God. Now, when it starts</p>
+</div>
+
+<!-- SECTION II -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-number">II</span>
+    <span class="phase-title">It Starts the Moment You Believe</span>
+  </div>
+  <p class="phase-desc">You do not work your way into being set apart. The moment you believed in Christ, God set you apart to Himself. It is already done, and you cannot undo it. At that same moment you were born of the Spirit. God gave you a human spirit, created by the Holy Spirit, so that you can take in the things of God (Lesson 019 covers this). Before that, spiritual truth made no sense to you. Now it can.</p>
+
+  <div class="scripture-block key">
+    <div class="ref">1 Corinthians 6:11</div>
+    <div class="verse">"And such were some of you. But you were washed, you were sanctified, you were justified in the name of the Lord Jesus Christ and by the Spirit of our God."</div>
+    <div class="note">"You were sanctified." Paul says it as something that already happened. He is writing to people with a rough past and plenty of problems in the present. Being set apart did not wait until they had their lives in order.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; 1 Corinthians 6:11</div>
+    <div class="verse">ἡγιάσθητε (hēgiasthēte), "you were sanctified"</div>
+    <div class="note">Some people are taught that they are not really set apart to God until they have cleaned up their lives. Paul's verb answers that. It is in a past tense (the aorist), so it points to something that already happened. It is passive, so it was done to them, not by them. And Paul is writing to a church full of problems. They were sanctified anyway.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Hebrews 10:10</div>
+    <div class="verse">"And by that will we have been sanctified through the offering of the body of Jesus Christ once for all."</div>
+    <div class="note">What set you apart was the death of Jesus Christ on the cross, "once for all." It does not need to be repeated, and nothing you do adds to it.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; Hebrews 10:10</div>
+    <div class="verse">ἡγιασμένοι ἐσμὲν (hēgiasmenoi esmen), "we have been sanctified" &nbsp;·&nbsp; ἐφάπαξ (ephapax), "once for all"</div>
+    <div class="note">Can the setting apart that happened at salvation wear off? Here the Greek uses the perfect tense. The perfect describes something done in the past that still stands now, like a house that was built years ago and is still standing today. Then the writer adds ephapax, once for all. Paul uses the same perfect form for the whole church at Corinth (1 Corinthians 1:2). What God did when you believed is finished, and it is still in place.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Hebrews 10:14</div>
+    <div class="verse">"For by a single offering he has perfected for all time those who are being sanctified."</div>
+    <div class="note">One offering, Christ on the cross, and it was enough "for all time." The same verse also speaks of people who are "being sanctified." Both are true at once.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; Hebrews 10:14</div>
+    <div class="verse">τετελείωκεν εἰς τὸ διηνεκὲς (teteleiōken eis to diēnekes), "he has perfected for all time" &nbsp;·&nbsp; τοὺς ἁγιαζομένους (tous hagiazomenous), "those who are being sanctified"</div>
+    <div class="note">This verse holds both sides of the question. "He has perfected" is the perfect tense again, and "for all time" gives it no end date. "Those who are being sanctified" is in the present tense. The ESV reads it as something still going on. The same form can also be read simply as "the sanctified ones." Here the grammar does not decide between the two, and careful readers differ. Either way, the first half of the verse stands: what the one offering did is complete, for all time.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">John 3:6</div>
+    <div class="verse">"That which is born of the flesh is flesh, and that which is born of the Spirit is spirit."</div>
+    <div class="note">Your first birth gave you physical life. When you believed, you were born of the Spirit. Something new began in you that your first birth could not give.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">1 Corinthians 2:14–15</div>
+    <div class="verse">"The natural person does not accept the things of the Spirit of God, for they are folly to him, and he is not able to understand them because they are spiritually discerned. The spiritual person judges all things, but is himself to be judged by no one."</div>
+    <div class="note">This is why the Bible may have seemed like foolishness before you were saved. The things of God are spiritually discerned. Now you have what it takes to understand them.</div>
+  </div>
+
+  <p class="bridge">You are already set apart. Now, why it matters so much</p>
+</div>
+
+<!-- SECTION III -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-number">III</span>
+    <span class="phase-title">God's Will for You</span>
+  </div>
+  <p class="phase-desc">People often wonder what God's will is for their lives. On this point the Bible does not leave us guessing. It says plainly that God's will for you is your sanctification. And sanctification does not stand alone. Knowing God, loving God, doing what God says, and being set apart to Him all go together. You cannot really have one without the others. God also puts it as a command: "You shall be holy, for I am holy" (1 Peter 1:16). God does not give you commands you cannot follow. God's holiness shows in His integrity. He is always righteous and always just (Lesson 040 covers this). You are called to integrity too: to reflect His righteousness and justice in how you deal with people, saved and unsaved.</p>
+
+  <div class="scripture-block key">
+    <div class="ref">1 Thessalonians 4:3</div>
+    <div class="verse">"For this is the will of God, your sanctification: that you abstain from sexual immorality;"</div>
+    <div class="note">God's will is named in one word: sanctification. Then Paul goes straight to everyday life, to what you do with your body. Sanctification is not only an idea to agree with. It shows up in how you live.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; 1 Thessalonians 4:3</div>
+    <div class="verse">ὁ ἁγιασμὸς ὑμῶν (ho hagiasmos hymōn), "your sanctification"</div>
+    <div class="note">Hagiasmos is the noun that goes with the verb hagiazō, to set apart. People sometimes argue over whether it means the process of being made holy or the finished result. The word can carry either sense, and the grammar alone does not choose. What settles it here is the next phrase. Paul goes straight to how they live with their bodies. In this verse, God's will is a sanctification you live out.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">John 17:3</div>
+    <div class="verse">"And this is eternal life, that they know you, the only true God, and Jesus Christ whom you have sent."</div>
+    <div class="note">Jesus says eternal life is knowing God. This is the same prayer where He asks the Father to sanctify His followers in the truth (John 17:17). Knowing God and being set apart to Him belong together.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">John 14:21</div>
+    <div class="verse">"Whoever has my commandments and keeps them, he it is who loves me. And he who loves me will be loved by my Father, and I will love him and manifest myself to him."</div>
+    <div class="note">Love for Christ shows in keeping His word. And Jesus promises that He will make Himself known to the one who loves Him. Love, obedience, and knowing Him better are tied together in one verse.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">1 John 5:3</div>
+    <div class="verse">"For this is the love of God, that we keep his commandments. And his commandments are not burdensome."</div>
+    <div class="note">John says the same thing about loving God. Love for God looks like keeping His commandments, and those commandments are not a heavy load.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">1 Peter 1:15–16</div>
+    <div class="verse">"but as he who called you is holy, you also be holy in all your conduct, since it is written, 'You shall be holy, for I am holy.'"</div>
+    <div class="note">"Be holy" is not a wish. It is a command, and it comes with a reason: God is holy. Peter is quoting God's own words from Leviticus 11:44. And notice where holiness is lived out: "in all your conduct," in how you live and how you deal with people every day.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; 1 Peter 1:15–16</div>
+    <div class="verse">ἅγιοι … γενήθητε (hagioi … genēthēte), "be holy" &nbsp;·&nbsp; ἐν πάσῃ ἀναστροφῇ (en pasē anastrophē), "in all your conduct" &nbsp;·&nbsp; Ἅγιοι ἔσεσθε (Hagioi esesthe), "You shall be holy"</div>
+    <div class="note">Hagios, holy, is the same family of words as hagiazō, to sanctify, the word this lesson began with. So "be holy" is a command about sanctification itself. Some treat it as an ideal nobody can reach. Peter does not. In verse 15, genēthēte is a command (an aorist imperative), and Peter says where it is carried out: en pasē anastrophē, "in all your conduct," your everyday way of life. In verse 16 the Greek text uses a future, "you shall be," the way the Law states its commands. Some Greek manuscripts have a plain command form there instead. Either way, God is giving a command, and He has given you what you need to carry it out (2 Peter 1:3).</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Psalm 89:14</div>
+    <div class="verse">"Righteousness and justice are the foundation of your throne; steadfast love and faithfulness go before you."</div>
+    <div class="note">God's rule rests on righteousness and justice. That is His integrity. When He tells you to be holy, He is calling you to reflect that same righteousness and justice in your own dealings.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Galatians 6:10</div>
+    <div class="verse">"So then, as we have opportunity, let us do good to everyone, and especially to those who are of the household of faith."</div>
+    <div class="note">"Everyone" takes in people who are not saved. "The household of faith" means fellow believers. Integrity is not only for church. It shows in how you treat both.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">John 4:34</div>
+    <div class="verse">"…My food is to do the will of him who sent me and to accomplish his work."</div>
+    <div class="note">The disciples wanted Jesus to eat (John 4:31). He told them that doing His Father's will was His food. It was not a chore added to His life. It was what kept Him going. This is Jesus living by doctrine. What God says was the bread that fed His inner person, just as He Himself said: "Man shall not live by bread alone, but by every word that comes from the mouth of God" (Matthew 4:4). The same holds for you. Knowing doctrine is knowing God, because doctrine is what God has told us about Himself. Putting doctrine into practice is becoming like the Lord. And God's will is that you know Him. Knowing God is eternal life (John 17:3).</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">Ephesians 2:10</div>
+    <div class="verse">"For we are his workmanship, created in Christ Jesus for good works, which God prepared beforehand, that we should walk in them."</div>
+    <div class="note">You are God's handiwork. He made you new in Christ, and He keeps working in you to set you apart: "it is God who works in you, both to will and to work for his good pleasure" (Philippians 2:13). The good works He prepared ahead of time are the same life Jesus lived in John 4:34, doing the Father's will.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; Ephesians 2:10</div>
+    <div class="verse">ποίημα (poiēma), "workmanship" &nbsp;·&nbsp; κτισθέντες (ktisthentes), "created"</div>
+    <div class="note">Poiēma means something made, a work. English gets the word poem from it. Many people were taught that becoming holy is a self-improvement project. Paul's grammar says otherwise. Ktisthentes is passive: you were created, not self-made. It is also aorist, a past act, done when God made you new in Christ. You are the work God is making, and the walk He prepared is the one you walk in.</div>
+  </div>
+
+  <p class="bridge">This is God's will for you. Now, how it grows</p>
+</div>
+
+<!-- SECTION IV -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-number">IV</span>
+    <span class="phase-title">Growing Now</span>
+  </div>
+  <p class="phase-desc">This is the part of sanctification that happens now. It is how your soul grows in the Christian life. A newborn baby does not become an adult overnight, and nobody expects it to. It grows a little every day, as long as it keeps eating. You grow the same way, by taking in God's word. As you do, you get better at seeing things the way God sees them. You learn to think, to pray, to love, and to know God more than you could before. This growth goes on as long as you are alive. You grow by learning God's word and by using it. Every day in this fallen world can bring a problem, and God has given you what you need to meet each one.</p>
+
+  <div class="scripture-block key">
+    <div class="ref">1 Peter 2:2</div>
+    <div class="verse">"Like newborn infants, long for the pure spiritual milk, that by it you may grow up into salvation—"</div>
+    <div class="note">Babies want milk, and they let you know it. Peter says to want God's word that way. Growth comes from what you take in.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">Romans 12:1–2</div>
+    <div class="verse">"I appeal to you therefore, brothers, by the mercies of God, to present your bodies as a living sacrifice, holy and acceptable to God, which is your spiritual worship. Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect."</div>
+    <div class="note">You present yourself to God. God does the transforming. The change happens in your mind, in how you think, and it lets you recognize God's will when you see it.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">2 Corinthians 3:18</div>
+    <div class="verse">"And we all, with unveiled face, beholding the glory of the Lord, are being transformed into the same image from one degree of glory to another. For this comes from the Lord who is the Spirit."</div>
+    <div class="note">Beholding the Lord, we are changed, a step at a time. And Paul says where the change comes from: the Lord, who is the Spirit.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; 2 Corinthians 3:18 and Romans 12:2</div>
+    <div class="verse">μεταμορφούμεθα (metamorphoumetha), "we are being transformed" &nbsp;·&nbsp; μεταμορφοῦσθε (metamorphousthe), "be transformed"</div>
+    <div class="note">This is where English gets the word metamorphosis, the change from caterpillar to butterfly. Some teach that sanctification is finished in one big moment, a second experience after salvation. The Greek shows a change that keeps going. In 2 Corinthians 3:18 the verb is present tense, "from one degree of glory to another." In Romans 12:2 it is a present-tense command: keep on being transformed. The form of this verb can be read two ways (middle or passive), so the grammar alone does not say who does the changing. The verse does: "this comes from the Lord who is the Spirit."</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Hebrews 5:14</div>
+    <div class="verse">"But solid food is for the mature, for those who have their powers of discernment trained by constant practice to distinguish good from evil."</div>
+    <div class="note">Think of learning to drive. At first everything takes effort. With practice you notice things without trying. Telling good from evil works the same way: it gets trained over time.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">2 Corinthians 4:16</div>
+    <div class="verse">"So we do not lose heart. Though our outer self is wasting away, our inner self is being renewed day by day."</div>
+    <div class="note">Your body gets older. Your inner self is renewed "day by day." You were set apart once for all when you believed (Segment II). The growing part of sanctification happens day by day.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Matthew 6:34</div>
+    <div class="verse">"Therefore do not be anxious about tomorrow, for tomorrow will be anxious for itself. Sufficient for the day is its own trouble."</div>
+    <div class="note">Jesus says each day brings its own trouble. Living in a fallen world means meeting problems day after day.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">1 John 5:19</div>
+    <div class="verse">"We know that we are from God, and the whole world lies in the power of the evil one."</div>
+    <div class="note">You belong to God, but the world you live in lies under the power of the evil one. Some trouble simply comes with living here. Some comes from your own bad choices, and God disciplines His children for those (Lesson 017). Either way, trouble is never a sign that God has left you. He has said, "I will never leave you nor forsake you" (Hebrews 13:5).</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">1 Corinthians 10:11&ndash;12</div>
+    <div class="verse">"Now these things happened to them as an example, but they were written down for our instruction, on whom the end of the ages has come. Therefore let anyone who thinks that he stands take heed lest he fall."</div>
+    <div class="note">Read what comes just before verse 13, or you will bring your own meaning to it. Paul has been walking the Corinthians through Israel in the wilderness. God brought them out of Egypt and fed them and gave them water all along the way (10:3&ndash;4). Still, most of them "were overthrown in the wilderness" (10:5). They became idolaters, fell into sexual immorality, put Christ to the test, and grumbled (10:7&ndash;10). God did not take the wilderness away from them. They had to walk through it, and most of them failed in how they met it. Paul says this was written down for you, and he warns the one who is sure he is standing. Verse 13 comes right after that warning.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">1 Corinthians 10:13</div>
+    <div class="verse">"No temptation has overtaken you that is not common to man. God is faithful, and he will not let you be tempted beyond your ability, but with the temptation he will also provide the way of escape, that you may be able to endure it."</div>
+    <div class="note">Some people quote this verse as if God promised to get you out of trouble. Read in its place, it says something better. Israel was not taken out of the wilderness, and you will not be taken out of every hard thing either. What God promises is that no test will be more than He has made you able to bear, and that with every test He also provides the way through it. The verse says what the way of escape is for: "that you may be able to endure it." The way out is a way through, with the test still there. That is a promise you can rest on, whatever the test is, a hard person or a hard event.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;&middot;&nbsp; 1 Corinthians 10:13</div>
+    <div class="verse">&#7936;&#955;&#955;&#8048; &#960;&#959;&#953;&#942;&#963;&#949;&#953; &#963;&#8058;&#957; &#964;&#8183; &#960;&#949;&#953;&#961;&#945;&#963;&#956;&#8183; &#954;&#945;&#8054; &#964;&#8052;&#957; &#7956;&#954;&#946;&#945;&#963;&#953;&#957; &#964;&#959;&#8166; &#948;&#973;&#957;&#945;&#963;&#952;&#945;&#953; &#8017;&#960;&#949;&#957;&#949;&#947;&#954;&#949;&#8150;&#957;.</div>
+    <div class="note">Three words settle what Paul means. The word for "temptation" is &#960;&#949;&#953;&#961;&#945;&#963;&#956;&#972;&#962; (peirasmos). It means a test or trial as well as a temptation. James uses the same word when he says, "Count it all joy, my brothers, when you meet trials of various kinds" (James 1:2). So it covers any hard thing that presses on you, and the pull to sin that comes with it. The way of escape is &#964;&#8052;&#957; &#7956;&#954;&#946;&#945;&#963;&#953;&#957; (tēn ekbasin). BDAG, the standard Greek lexicon, lists this verse under the sense "way out of some difficulty." Then Paul says what kind of way out it is: &#964;&#959;&#8166; &#948;&#973;&#957;&#945;&#963;&#952;&#945;&#953; &#8017;&#960;&#949;&#957;&#949;&#947;&#954;&#949;&#8150;&#957; (tou dynasthai hypenenkein), "so that you can bear up under it." Hypenenkein is from &#8017;&#960;&#959;&#966;&#941;&#961;&#969; (hypopherō), to bear up under, to endure. Notice too that God provides the way "with the temptation," &#963;&#8058;&#957; &#964;&#8183; &#960;&#949;&#953;&#961;&#945;&#963;&#956;&#8183; (syn tō peirasmō). It comes with the test, not after the test is gone.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">2 Peter 1:3</div>
+    <div class="verse">"His divine power has granted to us all things that pertain to life and godliness, through the knowledge of him who called us to his own glory and excellence,"</div>
+    <div class="note">Here is the way through. God has already given you everything you need for life and godliness, and it comes "through the knowledge of him." Bible teachers call the tools He has given you for meeting problems the ten problem-solving devices: confession (Lesson 010), the filling of the Holy Spirit (Lesson 011), faith-rest (Lesson 014), grace orientation (Lesson 020), doctrinal orientation (Lesson 024), a personal sense of destiny (Lesson 025), personal love for God the Father (Lesson 034), impersonal love for all mankind (Lesson 035), sharing the happiness of God (Lesson 036), and occupation with Christ (Lesson 046).</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Romans 8:31</div>
+    <div class="verse">"What then shall we say to these things? If God is for us, who can be against us?"</div>
+    <div class="note">This is how you use a promise like 1 Corinthians 10:13. Bible teachers call it the faith-rest drill (Lesson 014). That is their name for it, not a Bible word, and it has three steps. First, take hold of a promise God has made. Second, think it through with what you know about God: who He is, what He supplies, and what His plan is for you. Third, come to the conclusion that doctrine gives you. Paul does exactly this here. He has just laid out God's plan, from foreknowing you to glorifying you (8:28&ndash;30), and then he asks, "What then shall we say to these things?" His answer is the conclusion. You do the same in a test, whether it is a person or an event. And if you fail in a test, the way back is the same as always: name your sin to God (1 John 1:9), and keep going.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">James 1:22</div>
+    <div class="verse">"But be doers of the word, and not hearers only, deceiving yourselves."</div>
+    <div class="note">Learning the devices is not enough. You grow by using them. Each problem that comes is a place to use what you have learned.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">2 Peter 3:18</div>
+    <div class="verse">"But grow in the grace and knowledge of our Lord and Savior Jesus Christ. To him be the glory both now and to the day of eternity. Amen."</div>
+    <div class="note">The command is simple: grow. You grow in grace and in knowing Jesus Christ.</div>
+  </div>
+
+  <p class="bridge">You grow by taking in the Word. Now, what is yours to do and what is God's</p>
+</div>
+
+<!-- SECTION V -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-number">V</span>
+    <span class="phase-title">Your Part and God's Part</span>
+  </div>
+  <p class="phase-desc">Your part is a choice. You choose to listen. You choose to pay attention. You choose to take in God's word and believe it. When you sin, you name it to God, and He forgives you and cleans you up. God's part is everything else. You cannot change yourself by trying harder, any more than a baby can grow by straining. Two mistakes sit on either side of this road. One says you can reach a point where you no longer sin. The Bible says no. The other says growing is up to your own effort and willpower. The Bible says no to that as well.</p>
+
+  <div class="scripture-block key">
+    <div class="ref">Romans 6:13</div>
+    <div class="verse">"Do not present your members to sin as instruments for unrighteousness, but present yourselves to God as those who have been brought from death to life, and your members to God as instruments for righteousness."</div>
+    <div class="note">The word Paul uses is "present." You hand yourself over to God, the way you would hand a tool to someone who knows how to use it.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; Romans 6:13</div>
+    <div class="verse">παραστήσατε (parastēsate), "present"</div>
+    <div class="note">If God does the transforming, is there nothing for you to do? There is. This verb is a command, and it is in the active voice, which means you are the one who does it. It is also an aorist, which in a command often points to a definite act rather than a slow habit. You choose to hand yourself over to God. Then God does what only God can do.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Philippians 2:13</div>
+    <div class="verse">"…for it is God who works in you, both to will and to work for his good pleasure."</div>
+    <div class="note">God is the one at work in you. He works on your wanting and on your doing.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">Galatians 3:3</div>
+    <div class="verse">"Are you so foolish? Having begun by the Spirit, are you now being perfected by the flesh?"</div>
+    <div class="note">You started by the Spirit. You do not switch to your own effort halfway through. Paul calls that foolish.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">1 John 1:8–9</div>
+    <div class="verse">"If we say we have no sin, we deceive ourselves, and the truth is not in us. If we confess our sins, he is faithful and just to forgive us our sins and to cleanse us from all unrighteousness."</div>
+    <div class="note">Every believer still sins, and John includes himself. When you sin, you confess it, which means you name it to God. He forgives it and cleans you up, and you keep going (Lesson 010 covers this).</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; 1 John 1:8</div>
+    <div class="verse">ἁμαρτίαν οὐκ ἔχομεν (hamartian ouk echomen), "we have no sin"</div>
+    <div class="note">Some teach that a believer can reach a point of living without sin. John's verb is present tense: if we say we do not have sin, now, today. And John says "we," so he counts himself in. The grammar settles this one. A believer who claims to have no sin right now is deceived, and John says so plainly.</div>
+  </div>
+
+  <p class="bridge">You present yourself, and God does the work. Now, where it all ends</p>
+</div>
+
+<!-- SECTION VI -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-number">VI</span>
+    <span class="phase-title">Where It Ends</span>
+  </div>
+  <p class="phase-desc">Nobody finishes growing in this life. Not even Paul. But God will finish what He started. When Christ comes, every believer will be made like Him. That part is in God's hands, and He keeps His promises. While you wait for that day, you wait on the Lord, and waiting on the Lord is not idleness. It is trust: you count on God to do what He said, and you keep walking while He does it (Isaiah 40:31). Waiting on Him is part of how you grow. God is in control of your sanctification. You are in control of your growth. You grow the way anyone grows, by eating, and your food is God's word, taken in every day. Every believer has the same open Bible and the same faithful God. That is equal opportunity. But not every believer will take it in, so not every believer ends up in the same place. That is not equal outcomes.</p>
+
+  <div class="scripture-block">
+    <div class="ref">Philippians 3:12</div>
+    <div class="verse">"Not that I have already obtained this or am already perfect, but I press on to make it my own, because Christ Jesus has made me his own."</div>
+    <div class="note">Paul says plainly that he has not arrived. He keeps pressing on. If he was still growing, so are we.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Romans 8:29</div>
+    <div class="verse">"For those whom he foreknew he also predestined to be conformed to the image of his Son, in order that he might be the firstborn among many brothers."</div>
+    <div class="note">This is where God is taking you: to be like His Son.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">1 John 3:2</div>
+    <div class="verse">"Beloved, we are God's children now, and what we will be has not yet appeared; but we know that when he appears we shall be like him, because we shall see him as he is."</div>
+    <div class="note">You are God's child now. What you will be is still to come. When Christ appears, you will be like Him.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">Philippians 1:6</div>
+    <div class="verse">"And I am sure of this, that he who began a good work in you will bring it to completion at the day of Jesus Christ."</div>
+    <div class="note">God started it, and God will finish it. Notice when: "at the day of Jesus Christ." What God completes is the finish line, the day you are made like Christ. This is a promise you can rest in.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; Philippians 1:6</div>
+    <div class="verse">ἐπιτελέσει (epitelesei), "will bring it to completion"</div>
+    <div class="note">This verb is in the future tense and the indicative mood. That is the mood for stating a fact. It is not a wish, and it is not a command for you to carry out. Paul is saying what God will do. The grammar settles that the finish is certain, because it rests on God.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Hebrews 4:3</div>
+    <div class="verse">"For we who have believed enter that rest,"</div>
+    <div class="note">Believing a promise lets you rest in it. Bible teachers call this the faith-rest drill (Segment IV, at Romans 8:31): you take hold of a promise of God, you think it through with what you know about Him, and you rest in the conclusion. Philippians 1:6 is one of those promises.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">Isaiah 40:31</div>
+    <div class="verse">"but they who wait for the LORD shall renew their strength; they shall mount up with wings like eagles; they shall run and not be weary; they shall walk and not faint."</div>
+    <div class="note">Waiting on the Lord is not sitting back, and it does not mean dropping the ordinary work of life. Isaiah has just said that God "gives power to the faint," and that even young men wear out (Isaiah 40:29&ndash;30). Waiting starts when you admit you cannot carry the load, and you lean on the One who can. Look at who you are waiting on. Earlier in the chapter Isaiah shows His power: He holds the waters in the hollow of His hand, and He brings out the stars and calls each one by name (Isaiah 40:12, 26). He shows His wisdom: no one has ever taught Him or given Him advice (Isaiah 40:13&ndash;14). Idols made by human hands can do nothing (Isaiah 40:18&ndash;20). The ones who wait for this God keep running and keep walking. That is how you wait for the day He finishes His work in you: trusting Him, and growing while you wait.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Hebrew &nbsp;&middot;&nbsp; Isaiah 40:31</div>
+    <div class="verse">קָוָה (qavah), "wait for" &nbsp;&middot;&nbsp; חָלַף (chalaph), "renew"</div>
+    <div class="note">Two Hebrew words open this verse up. The first is קָוָה (qavah), "wait for." It means to wait for, to look for, to hope, to expect. The lexicons trace it back to a picture of twisting or stretching: Strong's gives "to bind together (perhaps by twisting)," and BDB "probably originally twist, stretch," and from there the strain of holding on and waiting. A word from the same family, תִּקְוָה (tiqvah), is the "scarlet cord" Rahab tied in her window (Joshua 2:18), and elsewhere that same word means hope. Some Bible teachers picture a thin strand twisted together with others into a rope that will not break: weak alone, strong as you keep on trusting. The picture is theirs, but the twisting and the cord are in the lexicons. Here qavah is a participle, "those waiting on" the LORD: people who keep on waiting for Him.<br><br>The second word is "shall renew," יַחֲלִיפוּ (yachalifu), from חָלַף (chalaph), to change or exchange. BDB lists this verse under the sense "change &hellip; substitute &hellip; renew." The strength in this verse is not your own strength topped up. It is your weakness exchanged for the strength God gives (Isaiah 40:29), and the verse ties that exchange to the waiting: those who keep waiting are the ones who receive it. That is the patience James asks of believers too: "Be patient, therefore, brothers, until the coming of the Lord" (James 5:7).</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">Philippians 2:12</div>
+    <div class="verse">"Therefore, my beloved, as you have always obeyed, so now, not only as in my presence but much more in my absence, work out your own salvation with fear and trembling,"</div>
+    <div class="note">The same letter that promises God will finish the work also tells you to work. The next verse gives the reason you can: "it is God who works in you" (Philippians 2:13).</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; Philippians 2:12</div>
+    <div class="verse">κατεργάζεσθε (katergazesthe), "work out"</div>
+    <div class="note">Here the mood changes. This verb is an imperative, a command, and it is in the present tense, so it means keep at it. Paul does not say work for your salvation. He says work it out. Put the two verbs side by side and you have the balance. Philippians 1:6 states what God will do. Philippians 2:12 commands what you are to do.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">Matthew 4:4</div>
+    <div class="verse">"…Man shall not live by bread alone, but by every word that comes from the mouth of God."</div>
+    <div class="note">Your body lives on bread. Your soul lives on what God says. Nobody can eat for you. Taking in the Word every day is your daily bread, and you grow from eating it.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">1 Corinthians 3:8</div>
+    <div class="verse">"He who plants and he who waters are one, and each will receive his wages according to his labor."</div>
+    <div class="note">"According to his labor." The opportunity is the same for everyone. What each one receives depends on what each one did with it.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">1 Corinthians 3:14–15</div>
+    <div class="verse">"If the work that anyone has built on the foundation survives, he will receive a reward. If anyone's work is burned up, he will suffer loss, though he himself will be saved, but only as through fire."</div>
+    <div class="note">Bible teachers sometimes call this blessings held in escrow: blessings God has set aside for each believer, waiting to be handed over. Scripture calls them reward. A believer who neglects growth can lose that reward. The believer is still saved.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; 1 Corinthians 3:15</div>
+    <div class="verse">ζημιωθήσεται (zēmiōthēsetai), "he will suffer loss" &nbsp;·&nbsp; σωθήσεται (sōthēsetai), "will be saved"</div>
+    <div class="note">People argue over whether a believer who lives carelessly loses salvation. Paul puts two verbs side by side, both future, both stating fact. One says the person suffers loss. The other says the same person will be saved. The loss is real, and so is the salvation. The grammar keeps the two apart, and so should we.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">2 John 1:8</div>
+    <div class="verse">"Watch yourselves, so that you may not lose what we have worked for, but may win a full reward."</div>
+    <div class="note">John tells believers to watch themselves. Reward can be lost, and a full reward, μισθὸν πλήρη (misthon plērē), can be won. That is why your growth matters.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">1 Thessalonians 5:24</div>
+    <div class="verse">"He who calls you is faithful; he will surely do it."</div>
+    <div class="note">This is Paul's answer to the prayer this lesson began with (1 Thessalonians 5:23). The One who calls you is faithful. He will do it.</div>
+  </div>
+
+  <div class="hinge-block">
+    <div class="hinge-label">Sanctification, Simply</div>
+    <div class="hinge-text">
+      To sanctify means to set apart to God.<br><br>
+      It started the moment you believed.<br>
+      It goes on now, every day.<br>
+      God will finish it when Christ comes.<br><br>
+      This is God's will for you:<br>
+      to know Him, to love Him, to do what He says.<br><br>
+      God is in control of your sanctification.<br>
+      You are in control of your growth.<br>
+      Your part: listen, pay attention,<br>
+      take in His word every day, confess your sins.<br><br>
+      Every day brings problems.<br>
+      God has given you the devices to meet them.<br>
+      Learn them, and use them.<br><br>
+      Be holy, for He is holy:<br>
+      walk in integrity with everyone.<br><br>
+      Equal opportunity, not equal outcomes.<br>
+      He who calls you is faithful.<br>
+      He will surely do it.
+    </div>
+  </div>
+</div>
+
+<!-- FIND IT IN SCRIPTURE -->
+<div class="phase">
+  <div class="phase-header">
+    <span class="phase-number">✦</span>
+    <span class="phase-title">Find It in Scripture</span>
+  </div>
+  <p class="phase-desc">This lesson has shown you what the Bible teaches about sanctification. Now you can find it for yourself. That is why we read the Bible. We are not just getting through words on a page. We are looking for doctrine, the daily bread that helps us live and grow (Matthew 4:4). Here is how to spot sanctification when you read.</p>
+
+  <div class="scripture-block">
+    <div class="ref">Words to Watch For</div>
+    <div class="verse">ἅγιος (hagios), "holy," "saint" &nbsp;·&nbsp; ἁγιάζω (hagiazō), "sanctify" &nbsp;·&nbsp; ἁγιασμός (hagiasmos), "sanctification," "holiness"</div>
+    <div class="note">These three words are one family. In your English Bible they show up as holy, saint, sanctify, sanctified, sanctification, and holiness. The same Greek word that is "sanctification" in 1 Thessalonians 4:3 is "holiness" in Hebrews 12:14. When you see any of these words, you are looking at the doctrine of this lesson. "Saints" belongs here too. A saint is a holy one, a person God has set apart.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Where It Is Stated Outright</div>
+    <div class="note">Some verses say it in so many words. You have already read several: John 17:17, 1 Corinthians 6:11, 1 Thessalonians 4:3, Hebrews 10:10, and 1 Peter 1:15–16. When a verse names it, slow down and read it twice.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Where It Is Assumed</div>
+    <div class="note">Many more verses never use the word, but the doctrine is right there. Watch for words like set apart, transformed, renewed, grow, conformed to the image of His Son, and be holy. Romans 8:29, Romans 12:2, 2 Corinthians 3:18, and 2 Peter 3:18 all teach sanctification without saying the word. And every time Paul writes to "the saints," he takes it for granted that his readers have already been set apart to God.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Four Questions to Ask</div>
+    <div class="note">1. Find the word, or the idea.<br>2. Ask when: is this already done, going on now, or still to come?<br>3. Ask who does it: God, you, or both?<br>4. Ask what it means for you today.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">1 Corinthians 1:2</div>
+    <div class="verse">"To the church of God that is in Corinth, to those sanctified in Christ Jesus, called to be saints together with all those who in every place call upon the name of our Lord Jesus Christ, both their Lord and ours:"</div>
+    <div class="note">Here is how the four questions work. 1. The words: "sanctified" and "saints." 2. When: already done. Paul says "sanctified," not "being sanctified." 3. Who: it was done "in Christ Jesus," and 1 Corinthians 6:11 says it was "by the Spirit of our God." 4. For you: Paul is writing to a church with quarreling in it (1 Corinthians 1:11), and he still calls them saints. You are set apart to God now, before your life is in order. That is the doctrine of Segment II, found in the first sentence of a letter.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">In the Greek &nbsp;·&nbsp; 1 Corinthians 1:2</div>
+    <div class="verse">ἡγιασμένοις (hēgiasmenois), "those sanctified" &nbsp;·&nbsp; ἁγίοις (hagiois), "saints"</div>
+    <div class="note">The first word is a perfect participle of hagiazō: done in the past and still standing, like Hebrews 10:10 in Segment II. The second is hagios, holy ones. Two words from the same family sit side by side in one line.</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">Romans 12:2</div>
+    <div class="verse">"Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect."</div>
+    <div class="note">Now a verse without the word. 1. The idea: "be transformed by the renewal of your mind." 2. When: now. It is a present-tense command (Segment IV). 3. Who: you are the one commanded, and God does the transforming (2 Corinthians 3:18). 4. For you: what you take into your mind today changes how you think, and that is how you grow. That is sanctification, even though the word is not there.</div>
+  </div>
+
+  <div class="scripture-block">
+    <div class="ref">Try It Yourself &nbsp;·&nbsp; 1 Thessalonians 5:23–24</div>
+    <div class="note">Go back to the prayer this lesson began with (1 Thessalonians 5:23) and Paul's answer to it (1 Thessalonians 5:24). Ask the four questions. Who does the sanctifying? How much of you does it cover? When will it be finished?</div>
+  </div>
+
+  <div class="scripture-block key">
+    <div class="ref">James 1:23–25</div>
+    <div class="verse">"For if anyone is a hearer of the word and not a doer, he is like a man who looks intently at his natural face in a mirror. For he looks at himself and goes away and at once forgets what he was like. But the one who looks into the perfect law, the law of liberty, and perseveres, being no hearer who forgets but a doer who acts, he will be blessed in his doing."</div>
+    <div class="note">James 1:22 said to be doers of the word, not hearers only. Here is the picture. The hearer looks in the mirror and walks away. The doer keeps looking and acts on what he sees, and he is blessed in the doing. When you find a doctrine, take it in, believe it, and use it that same day. That is how reading becomes growth.</div>
+  </div>
+</div>
+
+<footer>
+  All Scripture quotations from the ESV. &nbsp;·&nbsp;
+  <a href="../index.html">Spiritual Growth Lessons</a> &nbsp;·&nbsp;
+  <a href="https://commentary.intelligencereport.info" target="_blank">Romans Road Commentary</a><br>
+  © 2026 John David Wilbourn
+</footer>
+
+</div>
+
+<script src="../assets/doc-actions.js"></script>
+</body>
+</html>
